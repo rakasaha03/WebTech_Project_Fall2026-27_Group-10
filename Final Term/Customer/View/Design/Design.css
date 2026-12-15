@@ -1,0 +1,118 @@
+* { box-sizing: border-box; }
+
+body{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    background: linear-gradient(135deg, #0f766e, #134e4a);
+    color: #1f2937;
+}
+
+.box{
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    padding: 32px 28px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.logo{
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #0f766e;
+    margin-bottom: 14px;
+}
+
+h1{
+    margin: 0 0 4px 0;
+    font-size: 26px;
+    color: #111827;
+}
+
+.sub{
+    margin: 0 0 20px 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+label{
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"]{
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #f9fafb;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus{
+    outline: none;
+    border-color: #0f766e;
+    background: #ffffff;
+}
+
+.check{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 12px 0;
+}
+.check label{ margin: 0; font-weight: 400; }
+
+#submit{
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background: #f59e0b;
+    color: #1f2937;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+#submit:hover{ background: #d97706; }
+
+.error{
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    min-height: 18px;
+    margin-bottom: 8px;
+}
+
+.center{ text-align: center; font-size: 14px; }
+
+a{ color: #0f766e; font-weight: 600; }
+
+.btn{
+    display: inline-block;
+    padding: 11px 24px;
+    background: #f59e0b;
+    color: #1f2937;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+}
+.btn:hover{ background: #d97706; }
