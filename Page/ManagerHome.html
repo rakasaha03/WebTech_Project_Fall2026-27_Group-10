@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <script>
+            // Opened by double-click (file://)? Go straight to localhost (Apache).
+            if (location.protocol === "file:") { location.replace("http://localhost/CineBook/Page/ManagerHome.html"); }
+        </script>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Manager Home</title>
+        <link rel="stylesheet" href="../Design/Style.css?v=2">
+        <script src="../JS/Manager.js"></script>
+    </head>
+
+    <body class="manager-page">
+        <div class="header">
+            <img class="brand-logo" src="../Images/ticket.png" alt="CineBook Ticket">
+            <div>
+                <h1>Manager Home</h1>
+                <p id="welcomeName">Welcome, Manager</p>
+            </div>
+            <div class="header-actions">
+                <a class="btn btn-ghost btn-sm" href="../ManagerLogin.html" onclick="return logout()">Logout</a>
+            </div>
+        </div>
+
+        <div class="topnav">
+            <button type="button" class="navbtn active" data-sec="home">Home</button>
+            <button type="button" class="navbtn" data-sec="movies">Movies</button>
+            <button type="button" class="navbtn" data-sec="shows">Shows</button>
+            <button type="button" class="navbtn" data-sec="bookings">Bookings</button>
+            <span class="nav-spacer"></span>
+            <a href="../ManagerLogin.html" class="logout-link" onclick="return logout()">Logout</a>
+        </div>
+
+        <!-- ================= HOME ================= -->
+        <section id="sec-home" class="section-page open">
+            <div class="panel">
+                <h2 class="panel-title">Today's Summary</h2>
+                <p class="panel-sub">Live count from the database for today's shows</p>
+                <div class="stat-grid">
+                    <div class="stat"><span class="num" id="statMovies">-</span><span class="lbl">Movies Running</span></div>
+                    <div class="stat"><span class="num" id="statShows">-</span><span class="lbl">Total Shows</span></div>
+                    <div class="stat"><span class="num" id="statTickets">-</span><span class="lbl">Tickets Sold</span></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-title">Now Showing</h2>
+                <p class="panel-sub">Currently playing in the halls</p>
+                <div class="movie-grid" id="nowGrid"></div>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-title">Coming Soon</h2>
+                <p class="panel-sub">Coming soon to the cinema</p>
+                <div class="movie-grid" id="soonGrid"></div>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-title">Show Schedule</h2>
+                <p class="panel-sub">All upcoming shows</p>
+                <div class="table-wrap">
+                    <table class="list">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Hall</th>
+                                <th>Movie</th>
+                                <th>Time</th>
+                                <th>Ticket Price</th>
+                                <th>Seats Left</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MOVIES ================= -->
+        <section id="sec-movies" class="section-page">
+            <div class="panel">
+                <h2 class="panel-title">Add New Movie</h2>
+                <p class="panel-sub">Enter the movie name and upload a poster — a new movie is added as Coming Soon, and you can move it to Now Showing later</p>
+                <form id="addMovieForm" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="movieTitle">Movie Name</label>
+                            <input type="text" id="movieTitle" placeholder="e.g. Dune: Part Two" maxlength="150">
+                            <p class="error" id="movieTitleErr"></p>
+                        </div>
+                        <div class="field">
+                            <label for="moviePoster">Poster Upload</label>
+                            <input type="file" id="moviePoster" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                            <p class="error" id="moviePosterErr"></p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">+ Add Movie</button>
+                        </div>
+                    </div>
+                    <p class="msg" id="movieMsg"></p>
+                </form>
+            </div>
+
+            <div class="panel hidden-card" id="editMovieCard">
+                <h2 class="panel-title">Edit Movie</h2>
+                <p class="panel-sub">Change the name and optionally upload a new poster (if you skip it, the old poster is kept)</p>
+                <form id="editMovieForm" novalidate>
+                    <input type="hidden" id="editId">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="editTitle">Movie Name</label>
+                            <input type="text" id="editTitle" maxlength="150">
+                            <p class="error" id="editTitleErr"></p>
+                        </div>
+                        <div class="field">
+                            <label for="editPoster">New Poster (optional)</label>
+                            <input type="file" id="editPoster" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                            <img class="edit-poster-preview" id="editPosterThumb" alt="Current poster">
+                            <p class="error" id="editPosterErr"></p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-green">Update Movie</button>
+                            <button type="button" class="btn btn-ghost" id="editCancelBtn">Cancel</button>
+                        </div>
+                    </div>
+                    <p class="msg" id="editMovieMsg"></p>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-title">Manage Movies</h2>
+                <p class="panel-sub">Click the status button to move a movie between Now Showing and Coming Soon</p>
+                <div id="movieAdminList"></div>
+                <p class="msg" id="movieListMsg"></p>
+            </div>
+        </section>
+
+        <!-- ================= SHOWS ================= -->
+        <section id="sec-shows" class="section-page">
+            <div class="panel">
+                <h2 class="panel-title">Add New Show</h2>
+                <p class="panel-sub">Add a new show with a movie, date, time, hall and ticket price</p>
+                <form id="addShowForm" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="showMovie">Movie</label>
+                            <select id="showMovie">
+                                <option value="">Select a movie</option>
+                            </select>
+                            <p class="error" id="showMovieErr"></p>
+                        </div>
+                        <div class="field">
+                            <label for="showHall">Hall</label>
+                            <input type="text" id="showHall" placeholder="e.g. Hall 1" maxlength="50">
+                            <p class="error" id="showHallErr"></p>
+                        </div>
+                        <div class="field">
+                            <label for="showDate">Date</label>
+                            <input type="date" id="showDate">
+                            <p class="error" id="showDateErr"></p>
+                        </div>
+                        <div class="field">
+                            <label for="showTime">Time</label>
+                            <input type="time" id="showTime">
+                            <p class="error" id="showTimeErr"></p>
+                        </div>
+                        <div class="field">
+                            <label for="showPrice">Ticket Price (BDT)</label>
+                            <input type="number" id="showPrice" placeholder="e.g. 450" min="1" max="100000">
+                            <p class="error" id="showPriceErr"></p>
+                        </div>
+                        <div class="field">
+                            <label for="showSeats">Total Seats</label>
+                            <input type="number" id="showSeats" value="100" min="1" max="1000">
+                            <p class="error" id="showSeatsErr"></p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">+ Add Show</button>
+                        </div>
+                    </div>
+                    <p class="msg" id="showMsg"></p>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-title">Show Schedule</h2>
+                <p class="panel-sub">All upcoming shows — a show with bookings cannot be deleted</p>
+                <div class="table-wrap">
+                    <table class="list">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Hall</th>
+                                <th>Movie</th>
+                                <th>Time</th>
+                                <th>Ticket Price</th>
+                                <th>Seats Left</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="showsBody"></tbody>
+                    </table>
+                </div>
+                <p class="msg" id="showsMsg"></p>
+            </div>
+        </section>
+
+        <!-- ================= BOOKINGS ================= -->
+        <section id="sec-bookings" class="section-page">
+            <div class="panel">
+                <h2 class="panel-title">Booking Management</h2>
+                <p class="panel-sub">View all bookings, filter them, cancel a booking or approve a refund</p>
+
+                <div class="filters">
+                    <div class="field">
+                        <label for="bkDate">Show Date</label>
+                        <input type="date" id="bkDate">
+                    </div>
+                    <div class="field">
+                        <label for="bkMovie">Movie</label>
+                        <select id="bkMovie">
+                            <option value="">All Movies</option>
+                        </select>
+                    </div>
+                    <div class="field grow">
+                        <label for="bkCustomer">Customer</label>
+                        <input type="text" id="bkCustomer" placeholder="Search by name or email">
+                    </div>
+                    <button type="button" class="btn btn-sm" id="bkSearchBtn">Search</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="bkResetBtn">Reset</button>
+                </div>
+                <p class="panel-sub" id="bkCount" style="margin-top:10px;"></p>
+
+                <div class="table-wrap">
+                    <table class="list">
+                        <thead>
+                            <tr>
+                                <th>Booking</th>
+                                <th>Customer</th>
+                                <th>Movie</th>
+                                <th>Show</th>
+                                <th>Seats</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bkBody"></tbody>
+                    </table>
+                </div>
+                <p class="msg" id="bkMsg"></p>
+            </div>
+        </section>
+
+        <div class="footer"><h5>CineBook — Cinema Ticket Booking System</h5></div>
+    </body>
+</html>
