@@ -1,0 +1,5 @@
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.poster-img{display:block;width:100%;height:245px;object-fit:cover;background:#151b35}
+@media(max-width:600px)
+{.form-grid{grid-template-columns:1fr}}
