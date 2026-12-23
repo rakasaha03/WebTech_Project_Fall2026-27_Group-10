@@ -17,8 +17,12 @@ function movieCard($Movie, $i)
         }
     echo '<div class="movie-info">';
     echo '<h3>' . $Title . '</h3>';
-    echo '<p>' . htmlspecialchars($Movie["genre"]) . '</p>';
-    echo '<p>Duration: ' . htmlspecialchars($Movie["duration"]) . '</p>';
+    if (!empty($Movie["genre"])) {
+        echo '<p>' . htmlspecialchars($Movie["genre"]) . '</p>';
+    }
+    if (!empty($Movie["duration"])) {
+        echo '<p>Duration: ' . htmlspecialchars($Movie["duration"]) . '</p>';
+    }
     echo '</div></article>';
 }
 ?>
